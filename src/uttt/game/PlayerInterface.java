@@ -32,7 +32,8 @@ public interface PlayerInterface {
 	 * !!! Relevant for BONUS exercise only. !!!
 	 * 
 	 * Allows to simulate computer moves for a (non-Ultimate) TicTacToe game.
-	 * The default implementation is non-sense and serves the sole purpose that you can
+	 * The default implementation is non-sense and serves the sole purpose that you
+	 * can
 	 * ignore this method in case you do not want to implement the bonus exercise.
 	 * 
 	 * @param game The current TicTacToe game instance (as single board).

@@ -80,16 +80,58 @@ public class SimpleTest {
 		});
 	}
 
-	//
-	@Test
-	public void gettestEmptyBoard() {
+	// So first we see whether the get marks works properly, this is almost two
+	// tests in one
+	// First the length is controlled, has to be 9
+	// Second what is also controlled is that there exists empty elements in this
+	// newlycreated board
 
+	/*
+	 * @Test
+	 * public void getMarkstestEmptyBoardwithlength() {
+	 * 
+	 * BoardInterface board = UTTTFactory.createBoard();
+	 * MarkInterface[] marks = board.getMarks();
+	 * assertEquals("Wrong length of array marks", 9, marks.length);
+	 * for (MarkInterface currentmark : marks) {
+	 * assertEquals(Symbol.EMPTY, currentmark.getSymbol());
+	 * }
+	 * }
+	 */
+
+	@Test
+	public void getMarkstestEmptyBoardwithlength() {
+		// Board is implemented and created
 		BoardInterface board = UTTTFactory.createBoard();
+		// we get the marks from board to marks object
+		// we then check length too
 		MarkInterface[] marks = board.getMarks();
 		assertEquals("Wrong length of array marks", 9, marks.length);
 		for (MarkInterface currentmark : marks) {
 			assertEquals(Symbol.EMPTY, currentmark.getSymbol());
 		}
+	}
+
+	@Test
+	public void testGetMarksAfterSettingMarks() {
+		// Test the getMarks() method after setting marks on the board
+		BoardInterface board = UTTTFactory.createBoard();
+
+		// Set marks on the board at let's say 4 random places
+		MarkInterface[] marks = new MarkInterface[9];
+		marks[0] = UTTTFactory.createMark(Symbol.CROSS, 0);
+
+		marks[3] = UTTTFactory.createMark(Symbol.CIRCLE, 3);
+		marks[6] = UTTTFactory.createMark(Symbol.CROSS, 6);
+		marks[2] = UTTTFactory.createMark(Symbol.CROSS, 2);
+		board.setMarks(marks);
+
+		// get marks we have set from the board
+		MarkInterface[] the_setMarks = board.getMarks();
+
+		// Ensure the marks we set are the same as the same as the ones we got
+		assertArrayEquals(marks, the_setMarks);
+
 	}
 
 }
