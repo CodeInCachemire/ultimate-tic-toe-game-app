@@ -73,7 +73,7 @@ public class SimpleTest {
 
 	//// EXEPTION NEeeded
 	@Test
-	public void testSetSymbolInvalid() {
+	public void testSetSymbolNull() {
 		MarkInterface markinvalid = UTTTFactory.createMark(Symbol.CROSS, 1);
 		assertThrows(IllegalArgumentException.class, () -> {
 			markinvalid.setSymbol(null);
@@ -113,7 +113,7 @@ public class SimpleTest {
 	}
 
 	@Test
-	public void testGetMarksAfterSettingMarks() {
+	public void testforsetMarks() {
 		// Test the getMarks() method after setting marks on the board
 		BoardInterface board = UTTTFactory.createBoard();
 
@@ -132,6 +132,73 @@ public class SimpleTest {
 		// Ensure the marks we set are the same as the same as the ones we got
 		assertArrayEquals(marks, the_setMarks);
 
+	}
+
+	// EXCEPTION CASE
+
+	/*
+	 * @Test
+	 * public void testSetMarks_InvalidNumber_ExceptionThrown() {
+	 * BoardInterface board = UTTTFactory.createBoard(); // Instantiate your Board
+	 * implementation
+	 * 
+	 * MarkInterface[] marks = new MarkInterface[8]; // Invalid number of marks
+	 * 
+	 * assertThrows(IllegalArgumentException.class, () -> {
+	 * board.setMarks(marks);
+	 * });
+	 * }
+	 */
+
+	// TWO CASES FOR SET MARK
+	// CASE 1:It is an empty place and mark can be set
+	@Test
+	void testSetMarkAtValidMove() {
+		BoardInterface board = UTTTFactory.createBoard();
+
+		// Set a mark on the board at a valid position
+		boolean result = board.setMarkAt(Symbol.CROSS, 0);
+
+		// Ensure mark was correctly put
+		assertTrue(result);
+
+		// Retrieve marks on Board
+		MarkInterface[] marks = board.getMarks();
+
+		// Ensure that the mark has the correct symbol
+		assertEquals(Symbol.CROSS, marks[0].getSymbol());
+	}
+
+	// CASE 2: MARK CANNOT BE SET
+	@Test
+	void testSetMarkAtInValidMove() {
+		BoardInterface board = UTTTFactory.createBoard();
+
+		// Set a mark on the board at a valid move position
+		board.setMarkAt(Symbol.CROSS, 0);
+
+		// TRY setting second mark
+		boolean result = board.setMarkAt(Symbol.CIRCLE, 0);
+
+		// Ensure that the mark was not added and result is false
+		assertFalse(result);
+
+		// Retrieve the marks on the board
+		MarkInterface[] marks = board.getMarks();
+
+		// Ensure that the mark at the specified position has the correct symbol
+		assertEquals(Symbol.CROSS, marks[0].getSymbol());
+	}
+
+	// EXCEPTION CASE is when the invalid position is given
+	@Test
+	void testSetMarkAtIllegalPos() {
+		// Set a mark on the board at-invalid mark index
+
+		BoardInterface board = UTTTFactory.createBoard();
+		assertThrows(IllegalArgumentException.class, () -> {
+			board.setMarkAt(Symbol.CROSS, -1); // For example, mark index is out of bounds
+		});
 	}
 
 }
