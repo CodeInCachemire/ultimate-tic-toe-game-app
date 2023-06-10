@@ -297,7 +297,7 @@ public class SimpleTest {
 		boolean result = board.isMovePossible(2);
 
 		// Ensure that the move is possible and the result is true
-		assertFalse(result);
+		assertFalse("Move Invalid not working", result);
 
 	}
 
@@ -322,6 +322,67 @@ public class SimpleTest {
 			board.isMovePossible(-1);
 		});
 
+	}
+
+	@Test
+	void getWinnerTestEmpty() {// Empty Board
+		BoardInterface board = UTTTFactory.createBoard();
+
+		Symbol finalsymbol = board.getWinner();
+
+		// final symbol should be empty for unfinished board
+		assertEquals("Board is empty not passed", Symbol.EMPTY, finalsymbol);
+
+	}
+
+	@Test
+	void getWinnerTestUnfinished() {// Unfinished board
+		BoardInterface board = UTTTFactory.createBoard();
+		// Set a mark at a valid position
+		board.setMarkAt(Symbol.CROSS, 6);
+
+		// symbol to get the finalsymbol
+		Symbol finalsymbol = board.getWinner();
+
+		// final symbol should be empty for unfinished board
+		assertEquals("Board is unfinished not displaying empty", Symbol.EMPTY, finalsymbol);
+
+	}
+
+	@Test
+	void getWinnerWin() {
+		BoardInterface board = UTTTFactory.createBoard();
+
+		board.setMarkAt(Symbol.CROSS, 0);
+		board.setMarkAt(Symbol.CROSS, 1);
+		board.setMarkAt(Symbol.CROSS, 2);
+
+		Symbol finalsymbol = board.getWinner();
+
+		// final symbol should be empty for unfinished board
+		assertEquals(Symbol.CROSS, finalsymbol);
+
+	}
+
+	@Test
+	public void getWinnerTest_Tie() {
+		// Arrange
+		BoardInterface board = UTTTFactory.createBoard();
+		board.setMarkAt(Symbol.CROSS, 0);
+		board.setMarkAt(Symbol.CIRCLE, 1);
+		board.setMarkAt(Symbol.CROSS, 2);
+		board.setMarkAt(Symbol.CIRCLE, 3);
+		board.setMarkAt(Symbol.CIRCLE, 4);
+		board.setMarkAt(Symbol.CROSS, 5);
+		board.setMarkAt(Symbol.CIRCLE, 6);
+		board.setMarkAt(Symbol.CROSS, 7);
+		board.setMarkAt(Symbol.CIRCLE, 8);
+
+		// Act
+		Symbol winner = board.getWinner();
+
+		// Assert
+		assertEquals(Symbol.EMPTY, winner);
 	}
 
 }
