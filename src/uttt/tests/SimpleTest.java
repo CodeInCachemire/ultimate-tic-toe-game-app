@@ -350,7 +350,7 @@ public class SimpleTest {
 	}
 
 	@Test
-	void getWinnerWin() {
+	void getWinnerTestWin() {
 		BoardInterface board = UTTTFactory.createBoard();
 
 		board.setMarkAt(Symbol.CROSS, 0);
