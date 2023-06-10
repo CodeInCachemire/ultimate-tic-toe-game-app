@@ -201,4 +201,21 @@ public class SimpleTest {
 		});
 	}
 
+	@Test
+	void isnotclosed() {
+		BoardInterface board = UTTTFactory.createBoard();
+
+		// Set a mark on the board at a valid position
+		boolean result = board.setMarkAt(Symbol.CROSS, 0);
+
+		// Ensure mark was correctly put
+		assertTrue(result);
+
+		// Retrieve marks on Board
+		MarkInterface[] marks = board.getMarks();
+
+		// Ensure that the mark has the correct symbol
+		assertEquals(Symbol.CROSS, marks[0].getSymbol());
+	}
+
 }
