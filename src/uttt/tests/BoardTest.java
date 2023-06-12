@@ -1,11 +1,7 @@
 package uttt.tests;
 
-import org.junit.Before;
-
-import org.junit.Test;
-
 import static org.junit.Assert.*;
-/*import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertArrayEquals;
 
 import static org.junit.Assert.assertEquals;
 
@@ -13,14 +9,31 @@ import static org.junit.Assert.assertFalse;
 
 import static org.junit.Assert.assertThrows;
 
-import static org.junit.Assert.assertTrue;*/
+import static org.junit.Assert.assertTrue;
 
+import org.junit.Before;
+import org.junit.Test;
+
+import uttt.game.SimulatorInterface;
 import uttt.game.BoardInterface;
 import uttt.UTTTFactory;
 import uttt.game.MarkInterface;
 import uttt.utils.Symbol;
 
 public class BoardTest {
+
+    SimulatorInterface simulator;
+
+    @Before
+    public void setUp() throws Exception {
+        simulator = UTTTFactory.createSimulator();
+
+    }
+
+    @Test
+    public void simpleSetPieceTest() {
+        assertNotNull(simulator);
+    }
 
     /*
      * BoardInterface board;
@@ -45,6 +58,7 @@ public class BoardTest {
         BoardInterface board = UTTTFactory.createBoard();
         // we get the marks from board to marks object
         // we then check length too
+
         MarkInterface[] marks = board.getMarks();
         assertEquals("Wrong length of array marks", 9, marks.length);
         for (MarkInterface currentmark : marks) {
@@ -95,7 +109,7 @@ public class BoardTest {
     // TWO CASES FOR SET MARK AT
     // CASE 1:It is an empty place and mark can be set
     @Test
-    void testSetMarkAtValid() {
+    public void testSetMarkAtValid() {
         BoardInterface board = UTTTFactory.createBoard();
 
         // Set a mark on the board at a valid position
@@ -115,7 +129,7 @@ public class BoardTest {
 
     // CASE 2: MARK CANNOT BE SET(includes case for)
     @Test
-    void testSetMarkAtInValid() {
+    public void testSetMarkAtInValid() {
         BoardInterface board = UTTTFactory.createBoard();
         Symbol oldsymbol = Symbol.CROSS;
         // Set a mark on the board at a valid move position
@@ -140,7 +154,7 @@ public class BoardTest {
 
     // EXCEPTION CASE is when the invalid position is given
     @Test
-    void testSetMarkAtNegativeIndex() {
+    public void testSetMarkAtNegativeIndex() {
         // Set a mark on the board at-invalid mark index
         Symbol dasymbol = Symbol.CIRCLE;
         int markIndex = -1;
@@ -151,7 +165,7 @@ public class BoardTest {
     }
 
     @Test
-    void testSetMarkAtInvalidIndex() {
+    public void testSetMarkAtInvalidIndex() {
         // Set a mark on the board at-invalid mark index
         Symbol dasymbol = Symbol.CIRCLE;
         int markIndex = 9;
@@ -163,7 +177,7 @@ public class BoardTest {
 
     // isclosed for empty board is false
     @Test
-    void testisClosedempty() {
+    public void testisClosedempty() {
         BoardInterface board = UTTTFactory.createBoard();
         boolean result = board.isClosed();
         assertFalse("Board is empty", result);
@@ -172,7 +186,7 @@ public class BoardTest {
 
     // isclosed for win case, someone won, true
     @Test
-    void testisClosedwin() {
+    public void testisClosedwin() {
         BoardInterface board = UTTTFactory.createBoard();
         board.setMarkAt(Symbol.CROSS, 0);
         board.setMarkAt(Symbol.CROSS, 1);
@@ -184,7 +198,7 @@ public class BoardTest {
 
     // boardhas space to play ahead, false from isclosed
     @Test
-    void testisClosedopen() {
+    public void testisClosedopen() {
         BoardInterface board = UTTTFactory.createBoard();
         /*
          * board.setMarkAt(Symbol.CROSS, 0);
@@ -204,7 +218,7 @@ public class BoardTest {
 
     // board does't have any space left, true is returned
     @Test
-    void testisClosedtie() {
+    public void testisClosedtie() {
         BoardInterface board = UTTTFactory.createBoard();
         board.setMarkAt(Symbol.CROSS, 0);
         board.setMarkAt(Symbol.CROSS, 1);
@@ -221,7 +235,7 @@ public class BoardTest {
     }
 
     @Test
-    void MovePossibleTest() {
+    public void MovePossibleTest() {
         BoardInterface board = UTTTFactory.createBoard();
         // Set a mark at a valid position
 
@@ -240,7 +254,7 @@ public class BoardTest {
     }
 
     @Test
-    void MovePossibleTestInvalid()// replicate above test, change asserttrue to false
+    public void MovePossibleTestInvalid()// replicate above test, change asserttrue to false
     {
         BoardInterface board = UTTTFactory.createBoard();
         // Set a mark at a valid position
@@ -278,7 +292,7 @@ public class BoardTest {
     }
 
     @Test
-    void getWinnerTestEmpty() {// Empty Board
+    public void getWinnerTestEmpty() {// Empty Board
         BoardInterface board = UTTTFactory.createBoard();
 
         Symbol finalsymbol = board.getWinner();
@@ -289,7 +303,7 @@ public class BoardTest {
     }
 
     @Test
-    void getWinnerTestUnfinished() {// Unfinished board
+    public void getWinnerTestUnfinished() {// Unfinished board
         BoardInterface board = UTTTFactory.createBoard();
         // Set a mark at a valid position
         board.setMarkAt(Symbol.CROSS, 6);
@@ -303,7 +317,7 @@ public class BoardTest {
     }
 
     @Test
-    void getWinnerTestWin() {
+    public void getWinnerTestWin() {
         BoardInterface board = UTTTFactory.createBoard();
 
         board.setMarkAt(Symbol.CROSS, 0);
