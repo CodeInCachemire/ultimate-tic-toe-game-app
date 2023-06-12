@@ -5,7 +5,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
-import static org.junit.Assert.assertArrayEquals;
+/*import static org.junit.Assert.assertArrayEquals;
 
 import static org.junit.Assert.assertEquals;
 
@@ -13,7 +13,7 @@ import static org.junit.Assert.assertFalse;
 
 import static org.junit.Assert.assertThrows;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertTrue;*/
 
 import uttt.game.BoardInterface;
 import uttt.UTTTFactory;
@@ -33,6 +33,11 @@ public class BoardTest {
      * }
      */
 
+    // So first we see whether the get marks works properly, this is almost two
+    // tests in one
+    // First the length is controlled, has to be 9
+    // Second what is also controlled is that there exists empty elements in this
+    // newlycreated board
     @Test
     public void getMarkstestemptyboard() {
 
@@ -62,7 +67,7 @@ public class BoardTest {
 
         // Get the marks from the board
         MarkInterface[] retrievedmarks1 = board.getMarks();
-
+        assertEquals("Wrong length of array marks", 9, retrievedmarks1.length);
         // Assert that the retrieved marks are the same as the ones set
         for (MarkInterface currentmarksss : retrievedmarks1) {
             assertEquals(Symbol.CROSS, currentmarksss.getSymbol());
@@ -112,15 +117,18 @@ public class BoardTest {
     @Test
     void testSetMarkAtInValid() {
         BoardInterface board = UTTTFactory.createBoard();
-
+        Symbol oldsymbol = Symbol.CROSS;
         // Set a mark on the board at a valid move position
-        board.setMarkAt(Symbol.CROSS, 4);
+        board.setMarkAt(oldsymbol, 4);
+
+        Symbol newsymbol = Symbol.CIRCLE;
+        int i = 4;
 
         // TRY setting second mark
-        boolean result = board.setMarkAt(Symbol.CIRCLE, 4);
+        boolean result = board.setMarkAt(newsymbol, i);
 
         // Ensure that the mark was not added and result is false
-        assertFalse(result);
+        assertFalse("Mark set on preoccupied field", result);
         /*
          * // Retrieve the marks on the board
          * MarkInterface[] setmarkat = board.getMarks();
@@ -132,12 +140,24 @@ public class BoardTest {
 
     // EXCEPTION CASE is when the invalid position is given
     @Test
-    void testSetMarkAtIllegalPosition() {
+    void testSetMarkAtNegativeIndex() {
         // Set a mark on the board at-invalid mark index
-
+        Symbol dasymbol = Symbol.CIRCLE;
+        int markIndex = -1;
         BoardInterface board = UTTTFactory.createBoard();
         assertThrows(IllegalArgumentException.class, () -> {
-            board.setMarkAt(Symbol.CROSS, -1);
+            board.setMarkAt(dasymbol, markIndex);
+        });// For example, mark index is out of bounds
+    }
+
+    @Test
+    void testSetMarkAtInvalidIndex() {
+        // Set a mark on the board at-invalid mark index
+        Symbol dasymbol = Symbol.CIRCLE;
+        int markIndex = 9;
+        BoardInterface board = UTTTFactory.createBoard();
+        assertThrows(IllegalArgumentException.class, () -> {
+            board.setMarkAt(dasymbol, markIndex);
         });// For example, mark index is out of bounds
     }
 
@@ -158,7 +178,7 @@ public class BoardTest {
         board.setMarkAt(Symbol.CROSS, 1);
         board.setMarkAt(Symbol.CROSS, 2);
         boolean result = board.isClosed();
-        assertTrue("Board is empty", result);
+        assertTrue("Board is won", result);
 
     }
 
@@ -166,23 +186,25 @@ public class BoardTest {
     @Test
     void testisClosedopen() {
         BoardInterface board = UTTTFactory.createBoard();
-        board.setMarkAt(Symbol.CROSS, 0);
-        board.setMarkAt(Symbol.CROSS, 1);
-        board.setMarkAt(Symbol.EMPTY, 2);
-        board.setMarkAt(Symbol.CROSS, 3);
-        board.setMarkAt(Symbol.EMPTY, 4);
-        board.setMarkAt(Symbol.CROSS, 5);
-        board.setMarkAt(Symbol.EMPTY, 6);
+        /*
+         * board.setMarkAt(Symbol.CROSS, 0);
+         * board.setMarkAt(Symbol.CROSS, 1);
+         * board.setMarkAt(Symbol.EMPTY, 2);
+         * board.setMarkAt(Symbol.CROSS, 3);
+         * board.setMarkAt(Symbol.EMPTY, 4);
+         * board.setMarkAt(Symbol.CROSS, 5);
+         * board.setMarkAt(Symbol.EMPTY, 6);
+         */
         board.setMarkAt(Symbol.CROSS, 7);
         board.setMarkAt(Symbol.CROSS, 8);
         boolean result = board.isClosed();
-        assertFalse("Board is empty", result);
+        assertFalse("Board is still open", result);
 
     }
 
     // board does't have any space left, true is returned
     @Test
-    void testisClosednomoveleft() {
+    void testisClosedtie() {
         BoardInterface board = UTTTFactory.createBoard();
         board.setMarkAt(Symbol.CROSS, 0);
         board.setMarkAt(Symbol.CROSS, 1);
@@ -194,7 +216,7 @@ public class BoardTest {
         board.setMarkAt(Symbol.CIRCLE, 7);
         board.setMarkAt(Symbol.CIRCLE, 8);
         boolean result = board.isClosed();
-        assertTrue("Board is empty", result);
+        assertTrue("Board is in tie ", result);
 
     }
 
