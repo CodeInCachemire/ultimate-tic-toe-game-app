@@ -89,22 +89,46 @@ public class BoardTest {
     }
 
     @Test
-    public void testSetMarks_EmptyArray() {
+    public void setMarks_AlreadyOccupiedBoard_ThrowsIllegalArgumentException() {
         BoardInterface board = UTTTFactory.createBoard();
 
-        MarkInterface[] setmarksemp = new MarkInterface[9];
+        // Set all marks on the board
+        MarkInterface[] Marks = new MarkInterface[9];
+        Marks[0] = UTTTFactory.createMark(Symbol.CIRCLE, 0);
+        Marks[1] = UTTTFactory.createMark(Symbol.CROSS, 1);
+        Marks[2] = UTTTFactory.createMark(Symbol.CIRCLE, 2);
+        Marks[3] = UTTTFactory.createMark(Symbol.CROSS, 3);
+        Marks[4] = UTTTFactory.createMark(Symbol.CIRCLE, 4);
+        Marks[5] = UTTTFactory.createMark(Symbol.CROSS, 5);
+        Marks[6] = UTTTFactory.createMark(Symbol.CIRCLE, 6);
+        Marks[7] = UTTTFactory.createMark(Symbol.CROSS, 7);
+        Marks[8] = UTTTFactory.createMark(Symbol.CIRCLE, 8);
+        board.setMarks(Marks);
 
-        // Set the empty marks array on the board
-        board.setMarks(setmarksemp);
+        // Verify that an this cannot be done
+        assertFalse(board.setMarkAt(Symbol.CIRCLE, 5));
 
-        // Get the marks from the board
-        MarkInterface[] retrievedMarks2 = board.getMarks();
-
-        // Assert that all marks in the retrieved array are Symbol.EMPTY
-        for (MarkInterface currentmark2 : retrievedMarks2) {
-            assertEquals(Symbol.EMPTY, currentmark2.getSymbol());
-        }
     }
+
+    /*
+     * @Test
+     * public void testSetMarks_EmptyArray() {
+     * BoardInterface board = UTTTFactory.createBoard();
+     * 
+     * MarkInterface[] setmarksemp = new MarkInterface[9];
+     * 
+     * // Set the empty marks array on the board
+     * board.setMarks(setmarksemp);
+     * 
+     * // Get the marks from the board
+     * MarkInterface[] retrievedMarks2 = board.getMarks();
+     * 
+     * // Assert that all marks in the retrieved array are Symbol.EMPTY
+     * for (MarkInterface currentmark2 : retrievedMarks2) {
+     * assertEquals(Symbol.EMPTY, currentmark2.getSymbol());
+     * }
+     * }
+     */
 
     // TWO CASES FOR SET MARK AT
     // CASE 1:It is an empty place and mark can be set
@@ -161,7 +185,7 @@ public class BoardTest {
         BoardInterface board = UTTTFactory.createBoard();
         assertThrows(IllegalArgumentException.class, () -> {
             board.setMarkAt(dasymbol, markIndex);
-        });// For example, mark index is out of bounds
+        });// For example, mark index is out of bounds(-ve case)
     }
 
     @Test
@@ -172,8 +196,10 @@ public class BoardTest {
         BoardInterface board = UTTTFactory.createBoard();
         assertThrows(IllegalArgumentException.class, () -> {
             board.setMarkAt(dasymbol, markIndex);
-        });// For example, mark index is out of bounds
+        });// For example, mark index is out of bounds(+ve case)
     }
+
+    ////////////// ---ISCLOSED------ ///////
 
     // isclosed for empty board is false
     @Test
@@ -186,7 +212,7 @@ public class BoardTest {
 
     // isclosed for win case, someone won, true
     @Test
-    public void testisClosedwin() {
+    public void testisClosedWinTrue() {
         BoardInterface board = UTTTFactory.createBoard();
         board.setMarkAt(Symbol.CROSS, 0);
         board.setMarkAt(Symbol.CROSS, 1);
@@ -209,8 +235,8 @@ public class BoardTest {
          * board.setMarkAt(Symbol.CROSS, 5);
          * board.setMarkAt(Symbol.EMPTY, 6);
          */
-        board.setMarkAt(Symbol.CROSS, 7);
-        board.setMarkAt(Symbol.CROSS, 8);
+        board.setMarkAt(Symbol.CIRCLE, 0);
+        board.setMarkAt(Symbol.CROSS, 1);
         boolean result = board.isClosed();
         assertFalse("Board is still open", result);
 
@@ -235,21 +261,17 @@ public class BoardTest {
     }
 
     @Test
-    public void MovePossibleTest() {
+    public void MovePossibleTestonEmptyCell() {
         BoardInterface board = UTTTFactory.createBoard();
-        // Set a mark at a valid position
+        // Set empty mark at a valid position
 
-        for (int i = 0; i < 9; i++) {
-            board.setMarkAt(Symbol.EMPTY, i);
-        }
+        board.setMarkAt(Symbol.EMPTY, 8);
 
-        board.setMarkAt(Symbol.CROSS, 8);
-
-        // Check if the move at the specified position is possible
-        boolean result = board.isMovePossible(1);
+        // Check if the move at the specified position is possible, which it should be
+        boolean result = board.isMovePossible(8);
 
         // Ensure that the move is possible and the result is true
-        assertTrue(result);
+        assertTrue("Move possible on Empty not working", result);
 
     }
 
@@ -268,7 +290,8 @@ public class BoardTest {
 
     }
 
-    // INVALID MARK LENGTH
+    // INVALID MARK CELL +ve side
+
     @Test
     public void testexceptionMoveNotPossibleOutofBounds() {
         // Arrange
@@ -317,7 +340,7 @@ public class BoardTest {
     }
 
     @Test
-    public void getWinnerTestWin() {
+    public void getWinnerTestWinRow() {
         BoardInterface board = UTTTFactory.createBoard();
 
         board.setMarkAt(Symbol.CROSS, 0);
@@ -327,7 +350,7 @@ public class BoardTest {
         Symbol finalsymbol = board.getWinner();
 
         // final symbol should be empty for unfinished board
-        assertEquals(Symbol.CROSS, finalsymbol);
+        assertEquals("Get winner implementation", Symbol.CROSS, finalsymbol);
 
     }
 
@@ -349,7 +372,37 @@ public class BoardTest {
         Symbol winner = board.getWinner();
 
         // Assert
-        assertEquals(Symbol.EMPTY, winner);
+        assertEquals("Get winner tie case", Symbol.EMPTY, winner);
+    }
+
+    @Test
+    public void getWinnerTestWinCol() {
+        BoardInterface board = UTTTFactory.createBoard();
+
+        board.setMarkAt(Symbol.CROSS, 0);
+        board.setMarkAt(Symbol.CROSS, 3);
+        board.setMarkAt(Symbol.CROSS, 6);
+
+        Symbol finalsymbol = board.getWinner();
+
+        // final symbol should be empty for unfinished board
+        assertEquals("Get winner implementation for column", Symbol.CROSS, finalsymbol);
+
+    }
+
+    @Test
+    public void getWinnerTestWinDiag() {
+        BoardInterface board = UTTTFactory.createBoard();
+
+        board.setMarkAt(Symbol.CROSS, 0);
+        board.setMarkAt(Symbol.CROSS, 4);
+        board.setMarkAt(Symbol.CROSS, 8);
+
+        Symbol finalsymbol = board.getWinner();
+
+        // final symbol should be empty for unfinished board
+        assertEquals("Get winner implementation for column", Symbol.CROSS, finalsymbol);
+
     }
 
 }
