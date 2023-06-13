@@ -306,9 +306,9 @@ public class SimulatorTest {
         simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
         // Set a mark at 0/6
         simulator.setMarkAt(Symbol.CIRCLE, 0, 0);
-        simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
+        simulator.setCurrentPlayerSymbol(Symbol.CROSS);
 
-        boolean result = simulator.setMarkAt(Symbol.CIRCLE, 0, 0);
+        boolean result = simulator.setMarkAt(Symbol.CROSS, 0, 0);
 
         assertFalse("The mark can't be adddes to occupied field.", result);
     }
@@ -321,9 +321,12 @@ public class SimulatorTest {
         simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
         // Set a mark at 0/6
         simulator.setMarkAt(Symbol.CIRCLE, 0, 0);
+        simulator.setCurrentPlayerSymbol(Symbol.CROSS);
+
+        simulator.setMarkAt(Symbol.CROSS, 0, 3);
         simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
 
-        boolean result = simulator.setMarkAt(Symbol.CIRCLE, 0, 0);
+        boolean result = simulator.setMarkAt(Symbol.CIRCLE, 4, 3);
 
         assertFalse("The mark can't be adddes to occupied field.", result);
     }
