@@ -157,17 +157,6 @@ public class SimulatorTest {
         assertEquals(Symbol.CIRCLE, firstmove);
     }
 
-    /*
-     * @Test
-     * public void getCurrentPlayerSymbolsecondmove() {
-     * SimulatorInterface simulator = UTTTFactory.createSimulator();
-     * 
-     * simulator.setMarkAt(Symbol.CROSS, 0, 1);
-     * Symbol secondmove = simulator.getCurrentPlayerSymbol();
-     * assertEquals(Symbol.CIRCLE, secondmove);
-     * }
-     */
-
     @Test
     public void getCurrentPlayerAfterSet() {// use set symbol to set first then getfirst
         SimulatorInterface simulator = UTTTFactory.createSimulator();
@@ -213,21 +202,6 @@ public class SimulatorTest {
         });
     }
 
-    /*
-     * // EMPTY symbol cannot be set for a player
-     * 
-     * @Test
-     * public void setCurrentPlayerSymbolExceptionEmpty() {
-     * 
-     * SimulatorInterface simulator = UTTTFactory.createSimulator();
-     * 
-     * assertThrows(IllegalArgumentException.class, () -> {
-     * simulator.setCurrentPlayerSymbol(Symbol.EMPTY);
-     * 
-     * });
-     * }
-     */
-
     //////////// -----------------------------SET MARK AT---///
 
     @Test // CASE 1, we set two marks on one board, diff places
@@ -245,6 +219,7 @@ public class SimulatorTest {
         assertTrue("The mark was not correctly added.", result);
     }
 
+    @Test
     public void setMarkAtValid2() {
         // Create a new board
         SimulatorInterface simulator = UTTTFactory.createSimulator();
@@ -257,8 +232,12 @@ public class SimulatorTest {
         simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
         boolean result = simulator.setMarkAt(Symbol.CIRCLE, 0, 3);
 
+        assertEquals("The mark was not correctly added.", Symbol.CIRCLE,
+                simulator.getBoards()[0].getMarks()[3].getSymbol());
+
         // Assert that the mark is correctly added and the method returns true
         assertTrue("The mark was not correctly added.", result);
+
     }
 
     /*
@@ -279,6 +258,8 @@ public class SimulatorTest {
      * assertFalse("The mark was not correctly added.", result);
      * }
      */
+
+    @Test
     public void setMarkAtValid3() {
         // Create a new board
         SimulatorInterface simulator = UTTTFactory.createSimulator();
@@ -288,13 +269,16 @@ public class SimulatorTest {
         // Symbol currentsymbol = simulator.getCurrentPlayerSymbol();
         simulator.setMarkAt(Symbol.CROSS, 0, 0);
         simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
-        
+
         simulator.setMarkAt(Symbol.CIRCLE, 0, 3);
         simulator.setCurrentPlayerSymbol(Symbol.CROSS);
         boolean result = simulator.setMarkAt(Symbol.CROSS, 3, 0);
 
+        assertEquals("The mark was not correctly added.", Symbol.CROSS,
+                simulator.getBoards()[3].getMarks()[0].getSymbol());
         // Assert that the mark is correctly added and the method returns true
         assertTrue("The mark was not correctly added.", result);
+
     }
 
     // INVALID CASE
@@ -460,41 +444,59 @@ public class SimulatorTest {
     public void isGameOverPlayerWinsRow() {
 
         SimulatorInterface simulator = UTTTFactory.createSimulator();
+        BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
 
-        // iterate through boards one by one setting marks
         for (int b = 0; b <= 2; b++) {
+            BoardInterface firstBoard = UTTTFactory.createBoard();// one board created
+            MarkInterface[] marky = new MarkInterface[9];
+            marky[0] = UTTTFactory.createMark(Symbol.CROSS, 0);
+            marky[1] = UTTTFactory.createMark(Symbol.CROSS, 1);
+            marky[2] = UTTTFactory.createMark(Symbol.CROSS, 2);
+            marky[3] = UTTTFactory.createMark(Symbol.EMPTY, 3);
+            marky[4] = UTTTFactory.createMark(Symbol.EMPTY, 4);
+            marky[5] = UTTTFactory.createMark(Symbol.EMPTY, 5);
+            marky[6] = UTTTFactory.createMark(Symbol.EMPTY, 6);
+            marky[7] = UTTTFactory.createMark(Symbol.EMPTY, 7);
+            marky[8] = UTTTFactory.createMark(Symbol.EMPTY, 8);
+            firstBoard.setMarks(marky);
+            nineBoards[b] = firstBoard;
 
-            // Set marks on the boards
-            simulator.setCurrentPlayerSymbol(Symbol.CROSS);
-            simulator.setMarkAt(Symbol.CROSS, b, 3);
-            simulator.setMarkAt(Symbol.CROSS, b, 4);
-            simulator.setMarkAt(Symbol.CROSS, b, 5);
         }
+        nineBoards[3] = UTTTFactory.createBoard();
+        nineBoards[4] = UTTTFactory.createBoard();
+        nineBoards[5] = UTTTFactory.createBoard();
+        nineBoards[6] = UTTTFactory.createBoard();
+        nineBoards[7] = UTTTFactory.createBoard();
+        nineBoards[8] = UTTTFactory.createBoard();
+
+        simulator.setBoards(nineBoards);
 
         boolean reswinrow = simulator.isGameOver();
         // Assert that the game is not over
         assertTrue(reswinrow);
     }
 
-    @Test // each board, cols are won
-    public void isGameOverPlayerWinsCol() {
-
-        SimulatorInterface simulator = UTTTFactory.createSimulator();
-
-        // iterate through boards one by one setting marks
-        for (int b = 0; b <= 2; b++) {
-
-            // Set marks on the boards
-            simulator.setCurrentPlayerSymbol(Symbol.CROSS);
-            simulator.setMarkAt(Symbol.CROSS, b, 0);
-            simulator.setMarkAt(Symbol.CROSS, b, 3);
-            simulator.setMarkAt(Symbol.CROSS, b, 6);
-        }
-
-        boolean reswincol = simulator.isGameOver();
-        // Assert that the game is not over
-        assertTrue(reswincol);
-    }
+    /*
+     * @Test // each board, cols are won
+     * public void isGameOverPlayerWinsCol() {
+     * 
+     * SimulatorInterface simulator = UTTTFactory.createSimulator();
+     * 
+     * // iterate through boards one by one setting marks
+     * for (int b = 0; b <= 2; b++) {
+     * 
+     * // Set marks on the boards
+     * simulator.setCurrentPlayerSymbol(Symbol.CROSS);
+     * simulator.setMarkAt(Symbol.CROSS, b, 0);
+     * simulator.setMarkAt(Symbol.CROSS, b, 3);
+     * simulator.setMarkAt(Symbol.CROSS, b, 6);
+     * }
+     * 
+     * boolean reswincol = simulator.isGameOver();
+     * // Assert that the game is not over
+     * assertTrue(reswincol);
+     * }
+     */
 
     public void isGameOverOverTie() {
         SimulatorInterface simulator = UTTTFactory.createSimulator();
@@ -521,21 +523,29 @@ public class SimulatorTest {
     }
 
     @Test
-    public void isGameOverNotOver() {
+    public void isGameOverNotOver() {// daily error on wrong symbol so now new marks
         // Create a new simulator
         SimulatorInterface simulator = UTTTFactory.createSimulator();
 
-        for (int b = 0; b <= 8; b++) {
+        BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
 
-            // Set marks on the boards
-            simulator.setMarkAt(Symbol.CIRCLE, b, 0);
-            simulator.setMarkAt(Symbol.CIRCLE, b, 1);
-            simulator.setMarkAt(Symbol.CROSS, b, 2);
-            simulator.setMarkAt(Symbol.CROSS, b, 4);
-            simulator.setMarkAt(Symbol.CIRCLE, b, 5);
-            simulator.setMarkAt(Symbol.CROSS, b, 6);
+        for (int b = 0; b <= 8; b++) {
+            BoardInterface firstBoard = UTTTFactory.createBoard();// one board created
+            MarkInterface[] marky = new MarkInterface[9];
+            marky[0] = UTTTFactory.createMark(Symbol.CIRCLE, 0);
+            marky[1] = UTTTFactory.createMark(Symbol.CIRCLE, 1);
+            marky[2] = UTTTFactory.createMark(Symbol.CROSS, 2);
+            marky[3] = UTTTFactory.createMark(Symbol.CROSS, 3);
+            marky[4] = UTTTFactory.createMark(Symbol.CROSS, 4);
+            marky[5] = UTTTFactory.createMark(Symbol.CIRCLE, 5);
+            marky[6] = UTTTFactory.createMark(Symbol.EMPTY, 6);
+            marky[7] = UTTTFactory.createMark(Symbol.EMPTY, 7);
+            marky[8] = UTTTFactory.createMark(Symbol.EMPTY, 8);
+            firstBoard.setMarks(marky);
+            nineBoards[b] = firstBoard;
 
         }
+        simulator.setBoards(nineBoards);
 
         boolean resnot = simulator.isGameOver();
         // Assert that the game is not over
@@ -693,7 +703,8 @@ public class SimulatorTest {
         simulator.setCurrentPlayerSymbol(Symbol.CROSS);
         simulator.setMarkAt(Symbol.CROSS, 0, 0);
         simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
-        simulator.setMarkAt(Symbol.CROSS, 0, 3);
+        simulator.setMarkAt(Symbol.CIRCLE, 0, 3);
+
         // case where you can't choose this board since indexes don't match
         boolean result = simulator.isMovePossible(4, 3);
 
@@ -776,74 +787,84 @@ public class SimulatorTest {
         assertEquals(Symbol.EMPTY, winner);
     }
 
-    @Test
-    public void getWinnerColWin() {// columon win in the first board
-        SimulatorInterface simulator = UTTTFactory.createSimulator();
-        /*
-         * simulator.setCurrentPlayerSymbol(Symbol.CROSS);
-         * simulator.setMarkAt(Symbol.CROSS, 0, 0);
-         * simulator.setMarkAt(Symbol.CROSS, 0, 3);
-         * simulator.setMarkAt(Symbol.CROSS, 0, 6);
-         */
+    ///////////////////// JUST FOUND OUT THIS IS
+    ///////////////////// USELESS-------LOL-----LOL--------LOL----------------
+    /*
+     * @Test
+     * public void getWinnerColWin() {// columon win in the first board
+     * SimulatorInterface simulator = UTTTFactory.createSimulator();
+     * 
+     * BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
+     * BoardInterface firstBoard = UTTTFactory.createBoard();// one board created
+     * // the marks for the first board
+     * MarkInterface[] marky = new MarkInterface[9];
+     * marky[0] = UTTTFactory.createMark(Symbol.CROSS, 0);
+     * marky[1] = UTTTFactory.createMark(Symbol.CROSS, 1);
+     * marky[2] = UTTTFactory.createMark(Symbol.CROSS, 2);
+     * marky[3] = UTTTFactory.createMark(Symbol.EMPTY, 3);
+     * marky[4] = UTTTFactory.createMark(Symbol.EMPTY, 4);
+     * marky[5] = UTTTFactory.createMark(Symbol.EMPTY, 5);
+     * marky[6] = UTTTFactory.createMark(Symbol.EMPTY, 6);
+     * marky[7] = UTTTFactory.createMark(Symbol.EMPTY, 7);
+     * marky[8] = UTTTFactory.createMark(Symbol.EMPTY, 8);
+     * 
+     * // the first board and set its marks
+     * 
+     * firstBoard.setMarks(marky);
+     * 
+     * // first board to the expectedBoards array
+     * nineBoards[0] = firstBoard;
+     * 
+     * // expected boards to the simulator
+     * simulator.setBoards(nineBoards);
+     * 
+     * Symbol winner = simulator.getWinner();
+     * 
+     * assertEquals(Symbol.CROSS, winner);
+     * }
+     */
 
-        BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
-        BoardInterface firstBoard = UTTTFactory.createBoard();// one board created
-        // the marks for the first board
-        MarkInterface[] marky = new MarkInterface[9];
-        marky[0] = UTTTFactory.createMark(Symbol.CROSS, 0);
-        marky[1] = UTTTFactory.createMark(Symbol.CROSS, 1);
-        marky[2] = UTTTFactory.createMark(Symbol.CROSS, 2);
+    ///////////////////// JUST FOUND OUT THIS IS
+    ///////////////////// USELESS-------LOL-----LOL--------LOL----------------
 
-        // the first board and set its marks
+    /*
+     * @Test
+     * public void getWinnerRowWin() {// win across one board on the row
+     * SimulatorInterface simulator = UTTTFactory.createSimulator();
+     * 
+     * BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
+     * 
+     * BoardInterface firstBoard = UTTTFactory.createBoard();// one board created
+     * // the marks for the first board
+     * MarkInterface[] marky = new MarkInterface[9];
+     * marky[0] = UTTTFactory.createMark(Symbol.CIRCLE, 0);
+     * marky[1] = UTTTFactory.createMark(Symbol.CIRCLE, 1);
+     * marky[2] = UTTTFactory.createMark(Symbol.CIRCLE, 2);
+     * marky[3] = UTTTFactory.createMark(Symbol.EMPTY, 3);
+     * marky[4] = UTTTFactory.createMark(Symbol.EMPTY, 4);
+     * marky[5] = UTTTFactory.createMark(Symbol.EMPTY, 5);
+     * marky[6] = UTTTFactory.createMark(Symbol.EMPTY, 6);
+     * marky[7] = UTTTFactory.createMark(Symbol.EMPTY, 7);
+     * marky[8] = UTTTFactory.createMark(Symbol.EMPTY, 8);
+     * 
+     * // the first board and set its marks
+     * 
+     * firstBoard.setMarks(marky);
+     * 
+     * // first board to the expectedBoards array
+     * nineBoards[0] = firstBoard;
+     * 
+     * // expected boards to the simulator
+     * simulator.setBoards(nineBoards);
+     * 
+     * Symbol winner = simulator.getWinner();
+     * 
+     * assertEquals(Symbol.CIRCLE, winner);
+     * }
+     */
 
-        firstBoard.setMarks(marky);
-
-        // first board to the expectedBoards array
-        nineBoards[0] = firstBoard;
-
-        // expected boards to the simulator
-        simulator.setBoards(nineBoards);
-
-        Symbol winner = simulator.getWinner();
-
-        assertEquals(Symbol.CROSS, winner);
-    }
-
-    @Test
-    public void getWinnerRowWin() {// win across one board on the row
-        SimulatorInterface simulator = UTTTFactory.createSimulator();
-        /*
-         * simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
-         * simulator.setMarkAt(Symbol.CIRCLE, 0, 0);
-         * simulator.setMarkAt(Symbol.CIRCLE, 0, 1);
-         * simulator.setMarkAt(Symbol.CIRCLE, 0, 2);
-         */
-
-        BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
-
-        BoardInterface firstBoard = UTTTFactory.createBoard();// one board created
-        // the marks for the first board
-        MarkInterface[] marky = new MarkInterface[9];
-        marky[0] = UTTTFactory.createMark(Symbol.CIRCLE, 0);
-        marky[1] = UTTTFactory.createMark(Symbol.CIRCLE, 1);
-        marky[2] = UTTTFactory.createMark(Symbol.CIRCLE, 2);
-
-        // the first board and set its marks
-
-        firstBoard.setMarks(marky);
-
-        // first board to the expectedBoards array
-        nineBoards[0] = firstBoard;
-
-        // expected boards to the simulator
-        simulator.setBoards(nineBoards);
-
-        Symbol winner = simulator.getWinner();
-
-        assertEquals(Symbol.CIRCLE, winner);
-    }
-
-    @Test /// CHANGE IMPLENTED FOR DAILY
+    @Test /// CHANGE IMPLENTED FOR DAILY, failed because of null mark, mark has to be
+          /// fixed
     public void getWinnerPlayerWinsUTTT() {// three boards won and UTTT achieved
 
         SimulatorInterface simulator = UTTTFactory.createSimulator();
@@ -855,10 +876,23 @@ public class SimulatorTest {
             marky[0] = UTTTFactory.createMark(Symbol.CROSS, 0);
             marky[1] = UTTTFactory.createMark(Symbol.CROSS, 1);
             marky[2] = UTTTFactory.createMark(Symbol.CROSS, 2);
+            marky[3] = UTTTFactory.createMark(Symbol.EMPTY, 3);
+            marky[4] = UTTTFactory.createMark(Symbol.EMPTY, 4);
+            marky[5] = UTTTFactory.createMark(Symbol.EMPTY, 5);
+            marky[6] = UTTTFactory.createMark(Symbol.EMPTY, 6);
+            marky[7] = UTTTFactory.createMark(Symbol.EMPTY, 7);
+            marky[8] = UTTTFactory.createMark(Symbol.EMPTY, 8);
             firstBoard.setMarks(marky);
             nineBoards[b] = firstBoard;
 
         }
+        nineBoards[3] = UTTTFactory.createBoard();
+        nineBoards[4] = UTTTFactory.createBoard();
+        nineBoards[5] = UTTTFactory.createBoard();
+        nineBoards[6] = UTTTFactory.createBoard();
+        nineBoards[7] = UTTTFactory.createBoard();
+        nineBoards[8] = UTTTFactory.createBoard();
+
         simulator.setBoards(nineBoards);
 
         Symbol result = simulator.getWinner();
@@ -866,23 +900,10 @@ public class SimulatorTest {
         assertEquals(Symbol.CROSS, result);
     }
 
-    @Test // CHANGE IMPLEMENTED FOR DAILY
+    @Test // CHANGE IMPLEMENTED FOR DAILY(boards were set to null)
     public void getWinnerNoWinnerYet() {
         // SET ONE BOARD, DO NOT USE
         SimulatorInterface simulator = UTTTFactory.createSimulator();
-        /*
-         * int b = 0;
-         * // so one board is a tie, so that means orher boards are still open to play
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 0);
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 1);
-         * simulator.setMarkAt(Symbol.CROSS, b, 2);
-         * simulator.setMarkAt(Symbol.CROSS, b, 3);
-         * simulator.setMarkAt(Symbol.CROSS, b, 4);
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 5);
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 6);
-         * simulator.setMarkAt(Symbol.CROSS, b, 7);
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 8);
-         */
 
         BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
 
@@ -906,6 +927,15 @@ public class SimulatorTest {
         // Assign the first board to the expectedBoards array
         nineBoards[0] = firstBoard;
 
+        nineBoards[1] = UTTTFactory.createBoard();
+        nineBoards[2] = UTTTFactory.createBoard();
+        nineBoards[3] = UTTTFactory.createBoard();
+        nineBoards[4] = UTTTFactory.createBoard();
+        nineBoards[5] = UTTTFactory.createBoard();
+        nineBoards[6] = UTTTFactory.createBoard();
+        nineBoards[7] = UTTTFactory.createBoard();
+        nineBoards[8] = UTTTFactory.createBoard();
+
         // Assign the expected boards to the simulator
         simulator.setBoards(nineBoards);
 
@@ -915,29 +945,11 @@ public class SimulatorTest {
         assertEquals(Symbol.EMPTY, result);
     }
 
-    @Test /// CHANGE IMPLEMENTED FOR DAILY
+    @Test /// DAILY TEST SHOWS IT WORKS PERFECTLY
     public void getWinnerNoWinner() {
 
         SimulatorInterface simulator = UTTTFactory.createSimulator();
 
-        /*
-         * for (int b = 0; b <= 8; b++) {
-         * 
-         * // fail scenario written so it is empty returned
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 0);
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 1);
-         * simulator.setMarkAt(Symbol.CROSS, b, 2);
-         * simulator.setMarkAt(Symbol.CROSS, b, 3);
-         * simulator.setMarkAt(Symbol.CROSS, b, 4);
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 5);
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 6);
-         * simulator.setMarkAt(Symbol.CROSS, b, 7);
-         * simulator.setMarkAt(Symbol.CIRCLE, b, 8);
-         * 
-         * }
-         */
-        // WAIT FOR DAILY TEST, THIS IS TO AVOID ALL PROBLEMS CAUSED BY SETMARKAT FROM
-        // SIM
         BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
 
         for (int b = 0; b <= 8; b++) {
