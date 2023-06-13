@@ -255,7 +255,7 @@ public class SimulatorTest {
 
         simulator.setMarkAt(Symbol.CROSS, 0, 0);
         simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
-        boolean result = simulator.setMarkAt(Symbol.CROSS, 0, 3);
+        boolean result = simulator.setMarkAt(Symbol.CIRCLE, 0, 3);
 
         // Assert that the mark is correctly added and the method returns true
         assertTrue("The mark was not correctly added.", result);
@@ -286,10 +286,10 @@ public class SimulatorTest {
         // Set the current player symbol
         simulator.setCurrentPlayerSymbol(Symbol.CROSS);
         // Symbol currentsymbol = simulator.getCurrentPlayerSymbol();
-
         simulator.setMarkAt(Symbol.CROSS, 0, 0);
         simulator.setCurrentPlayerSymbol(Symbol.CIRCLE);
-        simulator.setMarkAt(Symbol.CROSS, 0, 3);
+        
+        simulator.setMarkAt(Symbol.CIRCLE, 0, 3);
         simulator.setCurrentPlayerSymbol(Symbol.CROSS);
         boolean result = simulator.setMarkAt(Symbol.CROSS, 3, 0);
 
