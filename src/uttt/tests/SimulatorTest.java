@@ -501,21 +501,25 @@ public class SimulatorTest {
     public void isGameOverOverTie() {
         SimulatorInterface simulator = UTTTFactory.createSimulator();
 
-        // iterate through boards one by one setting marks
-        for (int b = 0; b <= 8; b++) {
+        BoardInterface[] nineBoards = new BoardInterface[9];// nine boards
 
-            // Set marks on the boards
-            simulator.setMarkAt(Symbol.CIRCLE, b, 0);
-            simulator.setMarkAt(Symbol.CIRCLE, b, 1);
-            simulator.setMarkAt(Symbol.CROSS, b, 2);
-            simulator.setMarkAt(Symbol.CROSS, b, 3);
-            simulator.setMarkAt(Symbol.CROSS, b, 4);
-            simulator.setMarkAt(Symbol.CIRCLE, b, 5);
-            simulator.setMarkAt(Symbol.CIRCLE, b, 6);
-            simulator.setMarkAt(Symbol.CROSS, b, 7);
-            simulator.setMarkAt(Symbol.CIRCLE, b, 8);
+        for (int b = 0; b <= 8; b++) {
+            BoardInterface firstBoard = UTTTFactory.createBoard();// one board created
+            MarkInterface[] marky = new MarkInterface[9];
+            marky[0] = UTTTFactory.createMark(Symbol.CIRCLE, 0);
+            marky[1] = UTTTFactory.createMark(Symbol.CIRCLE, 1);
+            marky[2] = UTTTFactory.createMark(Symbol.CROSS, 2);
+            marky[3] = UTTTFactory.createMark(Symbol.CROSS, 3);
+            marky[4] = UTTTFactory.createMark(Symbol.CROSS, 4);
+            marky[5] = UTTTFactory.createMark(Symbol.CIRCLE, 5);
+            marky[6] = UTTTFactory.createMark(Symbol.CIRCLE, 6);
+            marky[7] = UTTTFactory.createMark(Symbol.CROSS, 7);
+            marky[8] = UTTTFactory.createMark(Symbol.CIRCLE, 8);
+            firstBoard.setMarks(marky);
+            nineBoards[b] = firstBoard;
 
         }
+        simulator.setBoards(nineBoards);
 
         boolean restie = simulator.isGameOver();
         // Assert that the game is not over
@@ -552,7 +556,8 @@ public class SimulatorTest {
         assertFalse(resnot);
     }
 
-    ///////////////////// ----ISMOVEPOSSIBLE------///////////////////////////////
+    ///////////////////// ----ISMOVEPOSSIBLE FIRST
+    ///////////////////// ONE------///////////////////////////////
 
     // isMovePossible the first one
     @Test
