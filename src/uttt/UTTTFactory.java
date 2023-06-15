@@ -1,5 +1,6 @@
 package uttt;
 
+import uttt.game.Mark;
 import uttt.game.BoardInterface;
 import uttt.game.MarkInterface;
 import uttt.game.PlayerInterface;
@@ -19,7 +20,7 @@ public class UTTTFactory {
 	 * @return A Ultimate TicTacToe mark.
 	 */
 	public static MarkInterface createMark(Symbol symbol, int j) {
-		throw new UnsupportedOperationException("Not yet implemented");
+		return new Mark(symbol, j);
 	}
 
 	/**
