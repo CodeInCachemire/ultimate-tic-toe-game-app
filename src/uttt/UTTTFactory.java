@@ -1,6 +1,7 @@
 package uttt;
 
 import uttt.game.Mark;
+import uttt.game.Board;
 import uttt.game.BoardInterface;
 import uttt.game.MarkInterface;
 import uttt.game.PlayerInterface;
@@ -20,6 +21,9 @@ public class UTTTFactory {
 	 * @return A Ultimate TicTacToe mark.
 	 */
 	public static MarkInterface createMark(Symbol symbol, int j) {
+		if (j < 0 || j >= 9) {
+			throw new IllegalArgumentException("Mark bounds not respected");
+		}
 		return new Mark(symbol, j);
 	}
 
@@ -29,7 +33,8 @@ public class UTTTFactory {
 	 * @return A Ultimate TicTacToe board.
 	 */
 	public static BoardInterface createBoard() {
-		throw new UnsupportedOperationException("Not yet implemented");
+		MarkInterface[] marks = new MarkInterface[9];
+		return new Board(marks);
 	}
 
 	/**
