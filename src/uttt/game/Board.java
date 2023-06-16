@@ -6,8 +6,6 @@ import uttt.utils.Symbol;
 public class Board implements BoardInterface {
 
     private MarkInterface[] marks;
-    // private Symbol symbol;
-    // private int markindex;
 
     public Board() {
         this.marks = new MarkInterface[9];
@@ -75,6 +73,27 @@ public class Board implements BoardInterface {
         return false;
     }
 
+    private boolean DiagWinCross() {
+        if ((this.marks[0].getSymbol() == Symbol.CROSS && this.marks[4].getSymbol() == Symbol.CROSS
+                && this.marks[8].getSymbol() == Symbol.CROSS)
+                || (this.marks[2].getSymbol() == Symbol.CROSS && this.marks[4].getSymbol() == Symbol.CROSS
+                        && this.marks[6].getSymbol() == Symbol.CROSS)) {
+            return true;
+        }
+        return false;
+    }
+
+    private boolean DiagWinCircle() {
+        if ((this.marks[0].getSymbol() == Symbol.CIRCLE && this.marks[4].getSymbol() == Symbol.CIRCLE
+                && this.marks[8].getSymbol() == Symbol.CIRCLE)
+                || (this.marks[2].getSymbol() == Symbol.CIRCLE && this.marks[4].getSymbol() == Symbol.CIRCLE
+                        && this.marks[6].getSymbol() == Symbol.CIRCLE)) {
+            return true;
+        }
+
+        return false;
+    }
+
     @Override
     public MarkInterface[] getMarks() {
         return this.marks;
@@ -83,12 +102,15 @@ public class Board implements BoardInterface {
 
     @Override
     public void setMarks(MarkInterface[] marks) throws IllegalArgumentException {
-        if (this.marks.length == 9) {
-            for (int i = 0; i < this.marks.length; i++) {
-                if (this.marks[i] == null)
+        if (marks == null) {
+            throw new IllegalArgumentException("Marks array cannot be null");
+        }
+        if (marks.length == 9) {
+            for (int i = 0; i < marks.length; i++) {
+                if (marks[i] == null)
                     throw new IllegalArgumentException("Mark cannot be null");
             }
-            marks = this.marks;
+            this.marks = marks;
         } else {
             throw new IllegalArgumentException("Length of Array of marks greater than 9");
         }
@@ -117,7 +139,8 @@ public class Board implements BoardInterface {
     public boolean isClosed() {
         // ROWS WIN FOR CIRCLE AND CROSS
 
-        if ((RowsWinCircle() || RowsWinCross() || ColsWinCircle() || ColsWinCross()) == true) {
+        if ((RowsWinCircle() || RowsWinCross() || ColsWinCircle() || ColsWinCross() || DiagWinCircle()
+                || DiagWinCross()) == true) {
             return true;// rows/columns have been won
         }
         if (isBoardEmpty() == true) {
@@ -149,10 +172,10 @@ public class Board implements BoardInterface {
     @Override
     public Symbol getWinner() {
 
-        if ((RowsWinCircle() || ColsWinCircle()) == true) {
+        if ((RowsWinCircle() || ColsWinCircle() || DiagWinCircle()) == true) {
             return Symbol.CIRCLE;// rows/columns have been won
         }
-        if ((RowsWinCross() || ColsWinCross()) == true) {
+        if ((RowsWinCross() || ColsWinCross() || DiagWinCross()) == true) {
             return Symbol.CROSS;// rows/columns have been won
         }
 
@@ -160,7 +183,7 @@ public class Board implements BoardInterface {
             return Symbol.EMPTY; // two cases are covered here, first board is fully empty, board has any empty
             // mark
         } else {
-            return Symbol.EMPTY;// board is full
+            return Symbol.EMPTY;// Board is full which mean tie
         }
 
     }
