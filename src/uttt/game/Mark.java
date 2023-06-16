@@ -23,13 +23,13 @@ public class Mark implements MarkInterface {
 
     @Override
     public void setSymbol(Symbol symbol) throws IllegalArgumentException {
-        if (symbol == Symbol.CIRCLE || symbol == Symbol.CROSS || symbol == Symbol.EMPTY) {
-            symbol = this.symbol;
-        }
         if (symbol == null) {
             throw new IllegalArgumentException("Symbol cannot be null");
-
         }
+        if (!(symbol == Symbol.CIRCLE || symbol == Symbol.CROSS || symbol == Symbol.EMPTY)) {
+            throw new IllegalArgumentException("Invalid symbol");
+        }
+        this.symbol = symbol;
     }
 
 }
