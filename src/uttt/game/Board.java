@@ -35,18 +35,6 @@ public class Board implements BoardInterface {
         }
     }
 
-    /*
-     * private boolean isBoardNotFull() {
-     * 
-     * for (int i = 0; i < 9; ++i)
-     * if (this.marks[i].getSymbol() != Symbol.EMPTY) {
-     * return false;
-     * }
-     * return true;
-     * 
-     * }
-     */
-
     private boolean RowsWinCircle() {
         for (int i = 0; i < 9; i = i + 3) {
             if (this.marks[i].getSymbol() == Symbol.CIRCLE && this.marks[i + 1].getSymbol() == Symbol.CIRCLE
@@ -108,14 +96,13 @@ public class Board implements BoardInterface {
 
     @Override
     public boolean setMarkAt(Symbol symbol, int markIndex) throws IllegalArgumentException {
-        if(symbol!=Symbol.EMPTY || symbol!=Symbol.CIRCLE || symbol!=Symbol.CROSS)
-        {
-            throw new IllegalArgumentException("Null cannot be set as symbol")
+        if (symbol != Symbol.EMPTY || symbol != Symbol.CIRCLE || symbol != Symbol.CROSS) {
+            throw new IllegalArgumentException("Null cannot be set as symbol");
         }
 
         if (markIndex < 9 && markIndex >= 0) {
             if (this.marks[markIndex].getSymbol() == Symbol.EMPTY) {
-                this.marks[markIndex]=UTTTFactory.createMark(symbol,markIndex);
+                this.marks[markIndex] = UTTTFactory.createMark(symbol, markIndex);
                 return true;
             } else {
                 return false;
