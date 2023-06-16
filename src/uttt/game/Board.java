@@ -9,11 +9,11 @@ public class Board implements BoardInterface {
     // private Symbol symbol;
     // private int markindex;
 
-    public Board(MarkInterface[] marks) {
+    public Board() {
+        this.marks = new MarkInterface[9];
         for (int i = 0; i < 9; i++) {
-            marks[i] = UTTTFactory.createMark(Symbol.EMPTY, i);
+            this.marks[i] = UTTTFactory.createMark(Symbol.EMPTY, i);
         }
-        this.marks = marks;
     }
 
     private boolean isBoardEmpty() {// check to see if board is fully empty
