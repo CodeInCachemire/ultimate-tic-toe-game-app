@@ -1,21 +1,19 @@
 package uttt.game;
 
+import uttt.UTTTFactory;
 import uttt.utils.Symbol;
 
 public class Board implements BoardInterface {
 
-    private MarkInterface[] marks = new MarkInterface[9];
+    private MarkInterface[] marks;
     // private Symbol symbol;
     // private int markindex;
 
     public Board(MarkInterface[] marks) {
+        for (int i = 0; i < 9; i++) {
+            marks[i] = UTTTFactory.createMark(Symbol.EMPTY, i);
+        }
         this.marks = marks;
-    }
-
-    @Override
-    public MarkInterface[] getMarks() {
-        return this.marks;
-
     }
 
     private boolean isBoardEmpty() {// check to see if board is fully empty
@@ -90,6 +88,12 @@ public class Board implements BoardInterface {
     }
 
     @Override
+    public MarkInterface[] getMarks() {
+        return this.marks;
+
+    }
+
+    @Override
     public void setMarks(MarkInterface[] marks) throws IllegalArgumentException {
         if (this.marks.length == 9) {
             for (int i = 0; i < this.marks.length; i++) {
@@ -104,9 +108,14 @@ public class Board implements BoardInterface {
 
     @Override
     public boolean setMarkAt(Symbol symbol, int markIndex) throws IllegalArgumentException {
+        if(symbol!=Symbol.EMPTY || symbol!=Symbol.CIRCLE || symbol!=Symbol.CROSS)
+        {
+            throw new IllegalArgumentException("Null cannot be set as symbol")
+        }
+
         if (markIndex < 9 && markIndex >= 0) {
             if (this.marks[markIndex].getSymbol() == Symbol.EMPTY) {
-                new Mark(symbol, markIndex);
+                this.marks[markIndex]=UTTTFactory.createMark(symbol,markIndex);
                 return true;
             } else {
                 return false;
@@ -120,41 +129,6 @@ public class Board implements BoardInterface {
     @Override
     public boolean isClosed() {
         // ROWS WIN FOR CIRCLE AND CROSS
-        /*
-         * for (int i = 0; i < 9; i = i + 3) {
-         * if (this.marks[i].getSymbol() == Symbol.CIRCLE && this.marks[i +
-         * 1].getSymbol() == Symbol.CIRCLE
-         * && this.marks[i + 2].getSymbol() == Symbol.CIRCLE) {
-         * return true;
-         * }
-         * 
-         * if (this.marks[i].getSymbol() == Symbol.CROSS && this.marks[i +
-         * 1].getSymbol() == Symbol.CROSS
-         * && this.marks[i + 2].getSymbol() == Symbol.CROSS) {
-         * return true;
-         * }
-         * 
-         * }
-         * 
-         * for (int i = 0; i < 3; i++) {
-         * if (this.marks[i].getSymbol() == Symbol.CIRCLE && this.marks[i +
-         * 3].getSymbol() == Symbol.CIRCLE
-         * && this.marks[i + 6].getSymbol() == Symbol.CIRCLE) {
-         * return true;
-         * }
-         * 
-         * if (this.marks[i].getSymbol() == Symbol.CROSS && this.marks[i +
-         * 3].getSymbol() == Symbol.CROSS
-         * && this.marks[i + 6].getSymbol() == Symbol.CROSS) {
-         * return true;
-         * }
-         * 
-         * }
-         */
-
-        /*
-         * throw new UnsupportedOperationException("Unimplemented method 'isClosed'");
-         */
 
         if ((RowsWinCircle() || RowsWinCross() || ColsWinCircle() || ColsWinCross()) == true) {
             return true;// rows/columns have been won
@@ -171,10 +145,14 @@ public class Board implements BoardInterface {
     @Override
     public boolean isMovePossible(int markIndex) throws IllegalArgumentException {
         if (markIndex < 9 && markIndex >= 0) {
-            if (this.marks[markIndex].getSymbol() == Symbol.EMPTY) {
-                return true;
+            if (this.marks[markIndex].getSymbol() != null) {
+                if (this.marks[markIndex].getSymbol() == Symbol.EMPTY) {
+                    return true;
+                } else {
+                    return false;
+                }
             } else {
-                return false;
+                throw new IllegalArgumentException("Mark is not in null and that is wrong");
             }
         } else {
             throw new IllegalArgumentException("MarkIndex is not in range");
