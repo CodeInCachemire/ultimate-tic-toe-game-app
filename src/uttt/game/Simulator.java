@@ -135,11 +135,25 @@ public class Simulator implements SimulatorInterface {
 
     @Override
     public boolean isMovePossible(int boardIndex, int markIndex) throws IllegalArgumentException {
-        if (boardIndex < 0 || boardIndex >= 9) {
-            throw new IllegalArgumentException("Index not in range");
+        if (markIndex < 0 || markIndex >= 9 || boardIndex < 0 || boardIndex >= 9) {
+            throw new IllegalArgumentException("MarkIndex and boardindex is not in range");
         }
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isMovePossible'");
+
+        if (boardIndex != this.nextBoardIndex && this.nextBoardIndex != -1) {
+            return false;
+        }
+
+        boolean result = isMovePossible(boardIndex);
+        if (result == true) {
+            if (this.boards[boardIndex].getMarks()[markIndex].getSymbol() == Symbol.EMPTY) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+
     }
 
     @Override
