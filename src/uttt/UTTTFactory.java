@@ -33,8 +33,7 @@ public class UTTTFactory {
 	 * @return A Ultimate TicTacToe board.
 	 */
 	public static BoardInterface createBoard() {
-		MarkInterface[] marks = new MarkInterface[9];
-		return new Board(marks);
+		return new Board();
 	}
 
 	/**
