@@ -118,19 +118,19 @@ public class Board implements BoardInterface {
 
     @Override
     public boolean setMarkAt(Symbol symbol, int markIndex) throws IllegalArgumentException {
-        if (symbol != Symbol.EMPTY || symbol != Symbol.CIRCLE || symbol != Symbol.CROSS) {
+        if (symbol != Symbol.EMPTY && symbol != Symbol.CIRCLE && symbol != Symbol.CROSS) {
             throw new IllegalArgumentException("Null cannot be set as symbol");
         }
 
-        if (markIndex < 9 && markIndex >= 0) {
-            if (this.marks[markIndex].getSymbol() == Symbol.EMPTY) {
-                this.marks[markIndex] = UTTTFactory.createMark(symbol, markIndex);
-                return true;
-            } else {
-                return false;
-            }
-        } else {
+        if (markIndex < 0 || markIndex >= 9) {
             throw new IllegalArgumentException("MarkIndex is not in range");
+        }
+
+        if (this.marks[markIndex].getSymbol() == Symbol.EMPTY) {
+            this.marks[markIndex] = UTTTFactory.createMark(symbol, markIndex);
+            return true;
+        } else {
+            return false;
         }
 
     }
