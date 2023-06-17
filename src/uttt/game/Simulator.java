@@ -19,6 +19,87 @@ public class Simulator implements SimulatorInterface {
 
     }
 
+    private boolean isBoardEmptyBoard() {// check to see if the UTTT board is fully empty
+        // board each element is checked to see if empty, if empty count is increased,
+        // count must be 9 for empty board
+        // true for empty board in case of false board is simply not empty
+        int count = 0;
+        for (int i = 0; i < 9; ++i) {
+            if (this.boards[i].getWinner() == Symbol.EMPTY && this.boards[i] != null) {
+                if (!(this.boards[i].isClosed()))
+                    count++;
+            }
+        }
+        if (count == 9) {// COMPLETE EMPTY UTTT BOARD
+            return true;
+        } else if (count > 0) {// SOME EMPTY SPACE ON BOARD OF BOARDS
+            return true;
+        } else {
+            return false;// TIE NO SPACE ON ALL BOARDS
+        }
+
+    }
+
+    private boolean RowsWinCircleBoard() {
+        for (int i = 0; i < 9; i = i + 3) {
+            if (this.boards[i].getWinner() == Symbol.CIRCLE && this.boards[i + 1].getWinner() == Symbol.CIRCLE
+                    && this.boards[i + 2].getWinner() == Symbol.CIRCLE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean RowsWinCrossBoard() {
+        for (int i = 0; i < 9; i = i + 3) {
+            if (this.boards[i].getWinner() == Symbol.CROSS && this.boards[i + 1].getWinner() == Symbol.CROSS
+                    && this.boards[i + 2].getWinner() == Symbol.CROSS) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean ColsWinCircleBoard() {
+        for (int i = 0; i < 3; i++) {
+            if (this.boards[i].getWinner() == Symbol.CIRCLE && this.boards[i + 3].getWinner() == Symbol.CIRCLE
+                    && this.boards[i + 6].getWinner() == Symbol.CIRCLE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean ColsWinCrossBoard() {
+        for (int i = 0; i < 3; i++) {
+            if (this.boards[i].getWinner() == Symbol.CROSS && this.boards[i + 3].getWinner() == Symbol.CROSS
+                    && this.boards[i + 6].getWinner() == Symbol.CROSS) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean DiagWinCrossBoard() {
+        if ((this.boards[0].getWinner() == Symbol.CROSS && this.boards[4].getWinner() == Symbol.CROSS
+                && this.boards[8].getWinner() == Symbol.CROSS)
+                || (this.boards[2].getWinner() == Symbol.CROSS && this.boards[4].getWinner() == Symbol.CROSS
+                        && this.boards[6].getWinner() == Symbol.CROSS)) {
+            return true;
+        }
+        return false;
+    }
+
+    private boolean DiagWinCircleBoard() {
+        if ((this.boards[0].getWinner() == Symbol.CIRCLE && this.boards[4].getWinner() == Symbol.CIRCLE
+                && this.boards[8].getWinner() == Symbol.CIRCLE)
+                || (this.boards[2].getWinner() == Symbol.CIRCLE && this.boards[4].getWinner() == Symbol.CIRCLE
+                        && this.boards[6].getWinner() == Symbol.CIRCLE)) {
+            return true;
+        }
+        return false;
+    }
+
     @Override
     public void run(PlayerInterface playerOne, PlayerInterface playerTwo, UserInterface ui)
             throws IllegalArgumentException {
@@ -110,8 +191,23 @@ public class Simulator implements SimulatorInterface {
 
     @Override
     public boolean isGameOver() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isGameOver'");
+        // CASE 1: BOARD IS WON ROWS
+        // CASE 2: BOARD IS WON COLUMNS
+        // CASE 3: BOARD IS WON DIAGNOL
+        // CASE 4: BOARD IS FULL EMPTY
+
+        if ((RowsWinCircleBoard() || RowsWinCrossBoard() || ColsWinCircleBoard() || ColsWinCrossBoard()
+                || DiagWinCircleBoard()
+                || DiagWinCrossBoard()) == true) {
+            return true;// rows/columns have been won
+        }
+        if (isBoardEmptyBoard() == true) {
+            return false; // two cases are covered here, first board is fully empty|| second board has any
+                          // empty
+                          // mark
+        } else {
+            return true;// board is tied
+        }
     }
 
     @Override
@@ -158,8 +254,21 @@ public class Simulator implements SimulatorInterface {
 
     @Override
     public Symbol getWinner() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getWinner'");
+
+        if ((RowsWinCircleBoard() || ColsWinCircleBoard() || DiagWinCircleBoard()) == true) {
+            return Symbol.CIRCLE;// rows/columns have been won
+        }
+        if ((RowsWinCrossBoard() || ColsWinCrossBoard() || DiagWinCrossBoard()) == true) {
+            return Symbol.CROSS;// rows/columns have been won
+        }
+
+        if (isBoardEmptyBoard() == true) {
+            return Symbol.EMPTY; // two cases are covered here, first board is fully empty, board has any empty
+            // mark
+        } else {
+            return Symbol.EMPTY;// Board is full which mean tie
+        }
+
     }
 
 }
