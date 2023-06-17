@@ -66,7 +66,7 @@ public class Simulator implements SimulatorInterface {
 
     @Override
     public boolean setMarkAt(Symbol symbol, int boardIndex, int markIndex) throws IllegalArgumentException {
-        if (symbol != Symbol.EMPTY && symbol != Symbol.CIRCLE && symbol != Symbol.CROSS) {
+        if (symbol == null) {
             throw new IllegalArgumentException("Null cannot be set as symbol");
         }
         if (this.csymbol != symbol) {
@@ -75,16 +75,23 @@ public class Simulator implements SimulatorInterface {
         if (markIndex < 0 || markIndex >= 9 || boardIndex < 0 || boardIndex >= 9) {
             throw new IllegalArgumentException("MarkIndex and boardindex is not in range");
         }
-        if (this.nextBoardIndex != markIndex && this.nextBoardIndex != -1) {
+        if (this.nextBoardIndex != boardIndex && this.nextBoardIndex != -1) {
             return false;
         }
+
         if (this.boards[boardIndex].getMarks()[markIndex].getSymbol() == Symbol.EMPTY) {
             this.boards[boardIndex].getMarks()[markIndex] = UTTTFactory.createMark(symbol, markIndex);
-            setIndexNextBoard(markIndex);
+            if (this.boards[markIndex].isClosed()) {
+                setIndexNextBoard(-1); // Set nextBoardIndex to -1 for a free move
+            } else {
+                setIndexNextBoard(markIndex);
+            }
+
             return true;
         } else {
             return false;
         }
+
     }
 
     @Override
@@ -97,7 +104,6 @@ public class Simulator implements SimulatorInterface {
         if (index < -1 || index >= 9) {
             throw new IllegalArgumentException("Index not in range");
         }
-
         this.nextBoardIndex = index;
 
     }
