@@ -5,11 +5,13 @@ import uttt.utils.Symbol;
 
 public class Simulator implements SimulatorInterface {
 
-    private BoardInterface[] boards;
-    private Symbol symbol;
+    private BoardInterface[] boards;// boards
+    private Symbol csymbol;// currentsymbol
+    private int nextBoardIndex = -1;
 
     public Simulator() {
-        this.symbol = symbol;
+        this.csymbol = csymbol;
+        this.nextBoardIndex = nextBoardIndex;
         this.boards = new BoardInterface[9];
         for (int i = 0; i < 9; i++) {
             this.boards[i] = UTTTFactory.createBoard();
@@ -48,7 +50,7 @@ public class Simulator implements SimulatorInterface {
 
     @Override
     public Symbol getCurrentPlayerSymbol() {
-        return this.symbol;
+        return this.csymbol;
     }
 
     @Override
@@ -59,7 +61,7 @@ public class Simulator implements SimulatorInterface {
         if (!(symbol == Symbol.CIRCLE || symbol == Symbol.CROSS || symbol == Symbol.EMPTY)) {
             throw new IllegalArgumentException("Invalid symbol");
         }
-        this.symbol = symbol;
+        this.csymbol = symbol;
     }
 
     @Override
@@ -67,16 +69,18 @@ public class Simulator implements SimulatorInterface {
         if (symbol != Symbol.EMPTY && symbol != Symbol.CIRCLE && symbol != Symbol.CROSS) {
             throw new IllegalArgumentException("Null cannot be set as symbol");
         }
-        if (this.symbol != symbol) {
+        if (this.csymbol != symbol) {
             throw new IllegalArgumentException("Not current symbol ");
         }
-
         if (markIndex < 0 || markIndex >= 9 || boardIndex < 0 || boardIndex >= 9) {
             throw new IllegalArgumentException("MarkIndex and boardindex is not in range");
         }
-
+        if (this.nextBoardIndex != markIndex && this.nextBoardIndex != -1) {
+            return false;
+        }
         if (this.boards[boardIndex].getMarks()[markIndex].getSymbol() == Symbol.EMPTY) {
             this.boards[boardIndex].getMarks()[markIndex] = UTTTFactory.createMark(symbol, markIndex);
+            setIndexNextBoard(markIndex);
             return true;
         } else {
             return false;
@@ -85,14 +89,17 @@ public class Simulator implements SimulatorInterface {
 
     @Override
     public int getIndexNextBoard() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getIndexNextBoard'");
+        return this.nextBoardIndex;
     }
 
     @Override
     public void setIndexNextBoard(int index) throws IllegalArgumentException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setIndexNextBoard'");
+        if (index < -1 || index >= 9) {
+            throw new IllegalArgumentException("Index not in range");
+        }
+
+        this.nextBoardIndex = index;
+
     }
 
     @Override
@@ -103,12 +110,28 @@ public class Simulator implements SimulatorInterface {
 
     @Override
     public boolean isMovePossible(int boardIndex) throws IllegalArgumentException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isMovePossible'");
+        if (boardIndex < 0 || boardIndex >= 9) {
+            throw new IllegalArgumentException("Index not in range");
+        }
+
+        if (boardIndex != this.nextBoardIndex && this.nextBoardIndex != -1) {
+            return false;
+        }
+
+        boolean result = boards[boardIndex].isClosed();
+        if (result == true)
+            return false;
+        else {
+            return true;
+        }
+
     }
 
     @Override
     public boolean isMovePossible(int boardIndex, int markIndex) throws IllegalArgumentException {
+        if (boardIndex < 0 || boardIndex >= 9) {
+            throw new IllegalArgumentException("Index not in range");
+        }
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'isMovePossible'");
     }
