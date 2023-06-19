@@ -144,10 +144,11 @@ public class Board implements BoardInterface {
             return true;// rows/columns have been won
         }
         if (isBoardEmpty() == true) {
-            return false; // two cases are covered here, first board is fully empty, board has any empty
+            return false; // two cases are covered here, first board is fully empty|| second board has any
+                          // empty
                           // mark
         } else {
-            return true;// board is completely not empty
+            return true;// board is tied
         }
 
     }
