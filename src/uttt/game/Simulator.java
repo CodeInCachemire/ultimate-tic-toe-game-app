@@ -8,11 +8,11 @@ public class Simulator implements SimulatorInterface {
 
     private BoardInterface[] boards;// boards
     private Symbol csymbol;// currentsymbol
-    private int nextBoardIndex = -1;
+    private int nextBoardIndex;
 
     public Simulator() {
         this.csymbol = csymbol;
-        this.nextBoardIndex = nextBoardIndex;
+        this.nextBoardIndex = -1;
         this.boards = new BoardInterface[9];
         for (int i = 0; i < 9; i++) {
             this.boards[i] = UTTTFactory.createBoard();
@@ -145,14 +145,11 @@ public class Simulator implements SimulatorInterface {
             // Update the user interface
             ui.updateScreen(this);
 
-            /*
-             * if (markSet == false) {
-             * throw new IllegalArgumentException("broooooo");
-             * }
-             */
-
             // Update the user interface
             ui.updateScreen(this);
+            if (isGameOver()) {
+                break;
+            }
 
             // Change current player symbol, if it is old symbol it switches to symbol 2
             // which would be O if
@@ -168,6 +165,7 @@ public class Simulator implements SimulatorInterface {
                     : playerTwo.getPlayerMove(this, ui);
             ui.updateScreen(this);
             // game gets over when the UTTT is completeley won
+
         }
         Symbol winner = getWinner();// get the winner
         ui.showGameOverScreen(winner);
