@@ -111,6 +111,10 @@ public class Simulator implements SimulatorInterface {
             throw new IllegalArgumentException("Cannot make a move, game is already over");
         }
 
+        if (playerOne == null || playerTwo == null) {
+            throw new IllegalArgumentException("PlayerInterface's cannot be null");
+        }
+
         if (ui == null) {
             throw new IllegalArgumentException("UserInterface cannot be null");
         }
@@ -119,21 +123,31 @@ public class Simulator implements SimulatorInterface {
         Symbol symbol1 = playerOne.getSymbol();
         Symbol symbol2 = playerTwo.getSymbol();
         Symbol currentplayersymbol = symbol1;
-        Move currentplayermove = playerOne.getPlayerMove(this, ui);
+        Move currentplayermove;// = playerOne.getPlayerMove(this, ui);
         setCurrentPlayerSymbol(currentplayersymbol);
+        ui.updateScreen(this);
         while (!isGameOver()) {
-
+            ui.updateScreen(this);
+            // SInce symbol changes, we neeed to change the move too, so that's important
+            // Get the move for the next player
+            currentplayermove = (currentplayersymbol == symbol1) ? playerOne.getPlayerMove(game, ui)// lazy because
+                                                                                                    // double if is
+                                                                                                    // weird so why not
+                    : playerTwo.getPlayerMove(this, ui);
+            // ui.updateScreen(this);
             // Handle null player move, which shouldn't happen but nevertheless
             if (currentplayermove == null) {
                 throw new IllegalArgumentException("Invalid player move: null");
             }
             int boardIndex = currentplayermove.getBoardIndex();
             int markIndex = currentplayermove.getMarkIndex();
+            ui.updateScreen(this);
 
             // Check if the move is possible, if move is not possible, run in loop, till
             // player chooses a possible move
             if (!this.isMovePossible(boardIndex, markIndex)) {
                 while (!this.isMovePossible(boardIndex, markIndex)) {
+                    ui.updateScreen(this);
                     currentplayermove = ui.getUserMove();
                     boardIndex = currentplayermove.getBoardIndex();
                     markIndex = currentplayermove.getMarkIndex();
@@ -158,16 +172,8 @@ public class Simulator implements SimulatorInterface {
             setCurrentPlayerSymbol(currentplayersymbol);
             ui.updateScreen(this);
 
-            // SInce symbol changes, we neeed to change the move too, so that's important
-            // Get the move for the next player
-            currentplayermove = (currentplayersymbol == symbol1) ? playerOne.getPlayerMove(game, ui)// lazy because
-                                                                                                    // double if is
-                                                                                                    // weird so why not
-                    : playerTwo.getPlayerMove(this, ui);
-            ui.updateScreen(this);
-            // game gets over when the UTTT is completeley won
-
         }
+        ui.updateScreen(this);
         Symbol winner = getWinner();// get the winner
         ui.showGameOverScreen(winner);
     }

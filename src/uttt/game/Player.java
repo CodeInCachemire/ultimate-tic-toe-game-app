@@ -1,7 +1,5 @@
 package uttt.game;
 
-import java.util.Random;
-
 import uttt.utils.Move;
 import uttt.utils.Symbol;
 
@@ -24,12 +22,6 @@ public class Player implements PlayerInterface {
         if (ui == null || game == null) {
             throw new IllegalArgumentException("Game cannot be null/UI too");
         }
-
-        /*
-         * if (game.getCurrentPlayerSymbol() != this.getSymbol()) {
-         * throw new IllegalArgumentException("Not the correct turn of this player");
-         * }
-         */
 
         return ui.getUserMove();
 
