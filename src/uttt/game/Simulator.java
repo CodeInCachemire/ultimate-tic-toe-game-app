@@ -156,6 +156,7 @@ public class Simulator implements SimulatorInterface {
             currentplayersymbol = (currentplayersymbol == symbol1) ? symbol2 : symbol1;// lazy operator because i hate
                                                                                        // if statements
             setCurrentPlayerSymbol(currentplayersymbol);
+            ui.updateScreen(this);
 
             // SInce symbol changes, we neeed to change the move too, so that's important
             // Get the move for the next player
