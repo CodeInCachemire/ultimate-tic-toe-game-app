@@ -78,8 +78,12 @@ public class Main {
 		if (args.length > 2)
 			playUTTT = string2boolean(args[2]);
 
+		if (!playUTTT) {
+			throw new UnsupportedOperationException("Simple TicTacToe mode is not implemented");
+		}
+
 		// Create an instance of the Ultimate TicTacToe simulator.
-		GameRunnerInterface game = playUTTT ? UTTTFactory.createSimulator() : UTTTFactory.createBoard();
+		GameRunnerInterface game = UTTTFactory.createSimulator();
 
 		// Create an instance of the user interface that is used to communicate
 		// with the user.

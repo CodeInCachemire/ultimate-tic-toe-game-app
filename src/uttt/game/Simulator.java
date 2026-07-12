@@ -11,7 +11,7 @@ public class Simulator implements SimulatorInterface {
     private int nextBoardIndex;
 
     public Simulator() {
-        this.csymbol = csymbol;
+        this.csymbol = Symbol.EMPTY;
         this.nextBoardIndex = -1;
         this.boards = new BoardInterface[9];
         for (int i = 0; i < 9; i++) {
@@ -104,9 +104,6 @@ public class Simulator implements SimulatorInterface {
     @Override
     public void run(PlayerInterface playerOne, PlayerInterface playerTwo, UserInterface ui)
             throws IllegalArgumentException {
-        // Set up the game
-        SimulatorInterface game = UTTTFactory.createSimulator();
-
         if (this.isGameOver()) {
             throw new IllegalArgumentException("Cannot make a move, game is already over");
         }
@@ -123,19 +120,13 @@ public class Simulator implements SimulatorInterface {
         Symbol symbol1 = playerOne.getSymbol();
         Symbol symbol2 = playerTwo.getSymbol();
         Symbol currentplayersymbol = symbol1;
-        Move currentplayermove;// = playerOne.getPlayerMove(this, ui);
+        Move currentplayermove;
         setCurrentPlayerSymbol(currentplayersymbol);
         ui.updateScreen(this);
         while (!isGameOver()) {
             ui.updateScreen(this);
-            // SInce symbol changes, we neeed to change the move too, so that's important
-            // Get the move for the next player
-            currentplayermove = (currentplayersymbol == symbol1) ? playerOne.getPlayerMove(game, ui)// lazy because
-                                                                                                    // double if is
-                                                                                                    // weird so why not
+            currentplayermove = (currentplayersymbol == symbol1) ? playerOne.getPlayerMove(this, ui)
                     : playerTwo.getPlayerMove(this, ui);
-            // ui.updateScreen(this);
-            // Handle null player move, which shouldn't happen but nevertheless
             if (currentplayermove == null) {
                 throw new IllegalArgumentException("Invalid player move: null");
             }
@@ -143,18 +134,17 @@ public class Simulator implements SimulatorInterface {
             int markIndex = currentplayermove.getMarkIndex();
             ui.updateScreen(this);
 
-            // Check if the move is possible, if move is not possible, run in loop, till
-            // player chooses a possible move
-            if (!this.isMovePossible(boardIndex, markIndex)) {
-                while (!this.isMovePossible(boardIndex, markIndex)) {
-                    ui.updateScreen(this);
-                    currentplayermove = ui.getUserMove();
-                    boardIndex = currentplayermove.getBoardIndex();
-                    markIndex = currentplayermove.getMarkIndex();
+            while (!this.isMovePossible(boardIndex, markIndex)) {
+                ui.updateScreen(this);
+                currentplayermove = (currentplayersymbol == symbol1) ? playerOne.getPlayerMove(this, ui)
+                        : playerTwo.getPlayerMove(this, ui);
+                if (currentplayermove == null) {
+                    throw new IllegalArgumentException("Invalid player move: null");
                 }
+                boardIndex = currentplayermove.getBoardIndex();
+                markIndex = currentplayermove.getMarkIndex();
             }
-            // Set the mark and get the result of it
-            // boolean markSet =
+
             this.setMarkAt(currentplayersymbol, boardIndex, markIndex);
             // Update the user interface
             ui.updateScreen(this);
@@ -231,18 +221,17 @@ public class Simulator implements SimulatorInterface {
             return false;
         }
 
-        if (this.boards[boardIndex].getMarks()[markIndex].getSymbol() == Symbol.EMPTY) {
-            this.boards[boardIndex].getMarks()[markIndex] = UTTTFactory.createMark(symbol, markIndex);
-            if (this.boards[markIndex].isClosed()) {
-                setIndexNextBoard(-1); // Set nextBoardIndex to -1 for a free move
-            } else {
-                setIndexNextBoard(markIndex);
-            }
-
-            return true;
-        } else {
+        if (!this.boards[boardIndex].setMarkAt(symbol, markIndex)) {
             return false;
         }
+
+        if (this.boards[markIndex].isClosed()) {
+            setIndexNextBoard(-1); // Set nextBoardIndex to -1 for a free move
+        } else {
+            setIndexNextBoard(markIndex);
+        }
+
+        return true;
 
     }
 

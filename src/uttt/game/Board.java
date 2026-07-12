@@ -126,6 +126,10 @@ public class Board implements BoardInterface {
             throw new IllegalArgumentException("MarkIndex is not in range");
         }
 
+        if (isClosed()) {
+            return false;
+        }
+
         if (this.marks[markIndex].getSymbol() == Symbol.EMPTY) {
             this.marks[markIndex] = UTTTFactory.createMark(symbol, markIndex);
             return true;
@@ -156,6 +160,9 @@ public class Board implements BoardInterface {
     @Override
     public boolean isMovePossible(int markIndex) throws IllegalArgumentException {
         if (markIndex < 9 && markIndex >= 0) {
+            if (isClosed()) {
+                return false;
+            }
             if (this.marks[markIndex].getSymbol() != null) {
                 if (this.marks[markIndex].getSymbol() == Symbol.EMPTY) {
                     return true;
